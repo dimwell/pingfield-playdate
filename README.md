@@ -4,7 +4,7 @@
 
 ## Introduction
 
-I bult this as a learning experiment. I have never built a playable game for a physical console, nor have I done much AI-assisted programming, so this project was an exercise to learn a bit of both. I am sharing it as an open source project so others may learn from it.
+I built this as a learning experiment. I have never built a playable game for a physical console, nor have I done much AI-assisted programming, so this project was an exercise to learn a bit of both. I am sharing it as an open source project so others may learn from it.
 
 If you would like to download or purchase a copy, you can find it here: [https://dimwell.itch.io/pingfield](https://dimwell.itch.io/pingfield).
 
