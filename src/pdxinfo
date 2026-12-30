@@ -1,0 +1,7 @@
+name=Pingfield
+author=Chris Brightwell
+description=Find the mines without guessing.
+bundleID=net.dimwell.pingfield
+version=1.0.0
+buildNumber=9
+imagePath=images
