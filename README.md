@@ -2,11 +2,17 @@
 
 ![Pingfield](src/images/card.png)
 
-Minesweeper for the [Playdate](https://play.date), without the guessing. Every
-board can be solved by logic alone, and your first dig is always safe.
+## Introduction
 
-Digging earns pings. Turn the crank to spend one and reveal the mines in the
-3x3 area around the cursor.
+I bult this as a learning experiment. I have never built a playable game for a physical console, nor have I done much AI-assisted programming, so this project was an exercise to learn a bit of both. I am sharing it as an open source project so others may learn from it.
+
+If you would like to download or purchase a copy, you can find it here: [https://dimwell.itch.io/pingfield](https://dimwell.itch.io/pingfield).
+
+## About
+
+This is an implementation of [Minesweeper](https://en.wikipedia.org/wiki/Minesweeper_(video_game)) for the [Playdate](https://play.date), without the guessing. Every board can be solved by logic alone, and your first dig is always safe.
+
+Digging earns pings. Turn the crank to spend one and reveal the mines in the 3x3 area around the cursor.
 
 There are three set levels, plus custom boards from 7x7 to 25x13.
 
