@@ -21,6 +21,7 @@ Game = {
     message = nil,
     crankTurns = 0,
     isBeingTested = {}, -- by cell, only while generating
+    isHighlighted = {}, -- by cell, while A is held on a number that lacks flags
     ping = nil,  -- only while pinging
     blast = nil, -- only while exploding
 }
@@ -38,7 +39,7 @@ function Game.start()
     Game.elapsed, Game.isNewBest = 0, false
     Game.message, Game.crankTurns = nil, 0
     Game.ping, Game.blast = nil, nil
-    Game.isBeingTested = {}
+    Game.isBeingTested, Game.isHighlighted = {}, {}
     Game.phase = "playing"
     GameView.centerBoard()
     App.show(Game)
@@ -66,6 +67,12 @@ local function expireMessage()
         Game.message = nil
         App.redraw()
     end
+end
+
+local function clearHighlight()
+    if not next(Game.isHighlighted) then return end
+    Game.isHighlighted = {}
+    App.redraw()
 end
 
 local function advanceClock()
@@ -143,6 +150,17 @@ local function firstDig(cell)
     App.redraw()
 end
 
+-- Shows which tiles an open number still covers. Returns false if there are none.
+local function highlightHiddenNeighbors(cell)
+    local board = Game.board
+    if board.state[cell] ~= Board.OPEN then return false end
+    local hiddenCells = board:hiddenNeighbors(cell)
+    if #hiddenCells == 0 then return false end
+    for _, hiddenCell in ipairs(hiddenCells) do Game.isHighlighted[hiddenCell] = true end
+    App.redraw()
+    return true
+end
+
 local function dig()
     local board, cell = Game.board, cursorCell()
     if not board.generated then
@@ -152,7 +170,7 @@ local function dig()
     local pingsBefore = Game.pingsLeft()
     if board:reveal(cell) or board:chord(cell) then
         finishDig(pingsBefore)
-    else
+    elseif not highlightHiddenNeighbors(cell) then
         Sound.deny()
     end
 end
@@ -177,6 +195,7 @@ local function startPing()
     Game.ping = Ping.new(Game.board:ping(cursorCell()))
     Game.phase = "pinging"
     Game.message = nil
+    clearHighlight()
     Sound.sweep()
     resetCrank()
 end
@@ -223,12 +242,14 @@ end
 local function moveCursor(dx, dy)
     Game.cursorX = math.max(1, math.min(Game.level.w, Game.cursorX + dx))
     Game.cursorY = math.max(1, math.min(Game.level.h, Game.cursorY + dy))
+    clearHighlight()
     cancelCrank()
 end
 
 local function updatePlaying()
     advanceClock()
     expireMessage()
+    if not playdate.buttonIsPressed(playdate.kButtonA) then clearHighlight() end
     updateCrank()
     if Game.phase ~= "playing" then return end
     Input.readSteps(moveCursor)

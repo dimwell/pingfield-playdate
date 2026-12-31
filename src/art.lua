@@ -128,6 +128,19 @@ local mine = {
     "....##...."
 }
 
+local skull = {
+    "..######..",
+    ".########.",
+    "##########",
+    "##..##..##",
+    "##..##..##",
+    "##########",
+    ".###..###.",
+    "..######..",
+    "..#.##.#..",
+    "..#.##.#.."
+}
+
 local emptyMark = {
     "##",
     "##"
@@ -206,12 +219,14 @@ Art = {}
 
 Art.tiles = {
     hidden = coveredTile(),
-    beingTested = ditheredTile(THREE_QUARTER_GRAY),
+    gray = ditheredTile(THREE_QUARTER_GRAY),
     flag = coveredTile(flag),
     foundMine = crossedOutTile(mine),
     wrongFlag = crossedOutTile(flag),
     mine = openTile(mine),
-    exploded = coveredTile(mine),
+    pingedMine = coveredTile(mine),
+    exploded = coveredTile(skull),
+    explodedLight = openTile(skull),
     [0] = openTile(emptyMark),
 }
 for number, picture in ipairs(digits) do

@@ -49,10 +49,11 @@ end
 local function tileInPlay(cell)
     local board, tiles = Game.board, Art.tiles
     local state = board.state[cell]
-    if Game.ping and Game.ping.isMineShown[cell] then return tiles.exploded end
+    if Game.ping and Game.ping.isMineShown[cell] then return tiles.pingedMine end
     if state == Board.FLAG then return tiles.flag end
     if state == Board.HIDDEN then
-        return Game.isBeingTested[cell] and tiles.beingTested or tiles.hidden
+        local isGray = Game.isBeingTested[cell] or Game.isHighlighted[cell]
+        return isGray and tiles.gray or tiles.hidden
     end
     return tiles[board.adjacentMines[cell]]
 end
@@ -62,7 +63,7 @@ local function tileAfterLoss(cell)
     local state, isMine = board.state[cell], board.isMine[cell]
     if cell == board.explodedCell then
         local isLight = Game.blast and Game.blast:isFlashLight()
-        return isLight and tiles.mine or tiles.exploded
+        return isLight and tiles.explodedLight or tiles.exploded
     end
     if state == Board.FLAG then return isMine and tiles.foundMine or tiles.wrongFlag end
     if isMine then return tiles.mine end

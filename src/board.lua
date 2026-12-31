@@ -132,6 +132,15 @@ function Board:countAdjacentFlags(cell)
     return flags
 end
 
+-- The neighbors that are neither open nor flagged.
+function Board:hiddenNeighbors(cell)
+    local cells = {}
+    for _, neighbor in ipairs(self.neighbors[cell]) do
+        if self.state[neighbor] == Board.HIDDEN then cells[#cells + 1] = neighbor end
+    end
+    return cells
+end
+
 function Board:pingsLeft(cellsPerPing)
     return self.openedCount // cellsPerPing - self.pingsUsed
 end
